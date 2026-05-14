@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Red Flag Roast"
+version = "1.0.0"
+id = "artifacts/red-flag-roast"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20250
+
+[services.development]
+run = "pnpm --filter @workspace/red-flag-roast run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/red-flag-roast", "run", "build" ]
+publicDir = "artifacts/red-flag-roast/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20250"
+BASE_PATH = "/"
